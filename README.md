@@ -196,13 +196,16 @@ stm32/
 └── .gitignore
 ```
 
-## 开发环境
+## 技术栈
 
-- **目标芯片**：STM32F103C8T6（BluePill）
-- **构建工具**：PlatformIO
-- **开发框架**：STM32Cube（CMSIS + HAL）
-- **下载器**：ST-Link（SWD 接口）
-- **外部晶振**：8MHz HSE，系统时钟配置到 72MHz
+| 层级 | 技术与练习入口 |
+| --- | --- |
+| MCU 与工具链 | STM32F103C8T6（Blue Pill）、Arm Cortex-M3、嵌入式 C、PlatformIO、ST-Link / SWD |
+| 底层与驱动 | 通过寄存器版观察 GPIO 等外设的配置，再用 STM32Cube HAL 版核对等效调用。[点灯](stm32_full/01_led/) |
+| 实时系统 | FreeRTOS 任务与同步原语，练习中断与任务的协作。[二值信号量](stm32_full/51_freertos_semaphore_binary_counting/) |
+| 启动与升级 | Bootloader / IAP、UART OTA、CAN、LoRa。[IAP](stm32_full/63_bootloader_iap/) · [多通道 OTA](stm32_full/67_multichannel_ota/) |
+
+典型板卡配置使用 8 MHz HSE 和 72 MHz 系统时钟。编译和上板检查可从相同课程的 `reg/` 与 `hal/` 分别开始，按单课文档核对引脚、时序及预期输出。
 
 ## 学习建议
 
