@@ -25,6 +25,13 @@ pio run -d stm32_full/01_led/reg -t upload
 
 ## 课程体系
 
+| 学习目标 | 对照实验 | 可以观察的结果 |
+| --- | --- | --- |
+| 从寄存器配置追到 HAL 调用 | [GPIO 点灯](stm32_full/01_led/README.md) | 对照两套工程的 GPIO 初始化与输出翻转 |
+| 理解外设连续采样 | [ADC + DMA](stm32_full/20_adc_dma/README.md) | 沿 ADC 转换和 DMA 搬运检查缓冲区中的采样值 |
+| 理解中断与任务同步 | [FreeRTOS 信号量](stm32_full/51_freertos_semaphore_binary_counting/README.md) | 对照中断通知和任务阻塞、唤醒的过程 |
+| 理解固件升级入口 | [Bootloader IAP](stm32_full/63_bootloader_iap/README.md) | 核对引导程序与应用的 Flash 划分及跳转流程 |
+
 ### 基础入门
 
 | 编号 | 课程 | 关键词 |
